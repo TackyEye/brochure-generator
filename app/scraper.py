@@ -17,6 +17,8 @@ HEADERS = {
 }
 
 SKIP_SCHEMES = ("mailto:", "javascript:", "tel:", "data:")
+REDIRECT_STATUS_CODES = {301, 302, 303, 307, 308}
+MAX_REDIRECTS = 5
 
 
 class ScrapeError(Exception):
@@ -97,15 +99,26 @@ def unique_links(base_url: str, hrefs: list[str]) -> list[str]:
 
 
 def fetch_page(url: str) -> WebsitePage:
-    assert_public_http_url(url)
     try:
-        response = requests.get(
-            url,
-            headers=HEADERS,
-            timeout=settings.request_timeout_seconds,
-            allow_redirects=True,
-        )
-        response.raise_for_status()
+        current_url = url
+        for redirect_count in range(MAX_REDIRECTS + 1):
+            assert_public_http_url(current_url)
+            response = requests.get(
+                current_url,
+                headers=HEADERS,
+                timeout=settings.request_timeout_seconds,
+                allow_redirects=False,
+            )
+            if response.status_code not in REDIRECT_STATUS_CODES:
+                response.raise_for_status()
+                break
+
+            location = response.headers.get("Location")
+            if not location:
+                raise ScrapeError("The website returned a redirect without a destination.")
+            if redirect_count == MAX_REDIRECTS:
+                raise ScrapeError("The website redirected too many times.")
+            current_url = urljoin(current_url, location)
     except requests.RequestException as exc:
         raise ScrapeError(f"Could not fetch {url}: {exc}") from exc
 

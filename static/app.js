@@ -36,7 +36,8 @@ function setBusy(busy) {
 
 function setMarkdown(text) {
   markdown = text;
-  brochureEl.innerHTML = window.marked.parse(text || "");
+  const html = window.marked.parse(text || "");
+  brochureEl.innerHTML = window.DOMPurify.sanitize(html);
   const ready = Boolean(text.trim());
   copyBtn.disabled = !ready;
   downloadBtn.disabled = !ready;
@@ -61,9 +62,13 @@ function finishStages() {
 
 function showPages(links) {
   pagesEl.hidden = !links.length;
-  pagesEl.innerHTML = links
-    .map((link) => `<li>${link.type}: ${link.url}</li>`)
-    .join("");
+  pagesEl.replaceChildren(
+    ...links.map((link) => {
+      const item = document.createElement("li");
+      item.textContent = `${link.type}: ${link.url}`;
+      return item;
+    }),
+  );
 }
 
 function parseSseChunk(chunk) {

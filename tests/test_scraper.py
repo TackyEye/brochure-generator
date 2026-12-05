@@ -1,4 +1,12 @@
-from app.scraper import UnsafeURLError, assert_public_http_url, normalize_link, unique_links
+from types import SimpleNamespace
+
+from app.scraper import (
+    UnsafeURLError,
+    assert_public_http_url,
+    fetch_page,
+    normalize_link,
+    unique_links,
+)
 import pytest
 
 
@@ -30,3 +38,25 @@ def test_localhost_is_rejected():
 def test_file_scheme_is_rejected():
     with pytest.raises(UnsafeURLError):
         assert_public_http_url("file:///etc/passwd")
+
+
+def test_fetch_page_rejects_redirect_to_private_host(monkeypatch):
+    requested_urls = []
+
+    def fake_get(url, **kwargs):
+        requested_urls.append(url)
+        return SimpleNamespace(
+            status_code=302,
+            headers={"Location": "http://127.0.0.1/admin"},
+        )
+
+    monkeypatch.setattr("app.scraper.requests.get", fake_get)
+    monkeypatch.setattr(
+        "app.scraper.hostname_is_public",
+        lambda hostname: hostname == "example.com",
+    )
+
+    with pytest.raises(UnsafeURLError):
+        fetch_page("https://example.com")
+
+    assert requested_urls == ["https://example.com"]
