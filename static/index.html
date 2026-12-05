@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Copy — Company Brochure Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,480;9..144,640&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="panel">
+        <p class="eyebrow">Portfolio demo</p>
+        <h1>Atlas Copy</h1>
+        <p class="lede">
+          Give it a company name and website. It reads the homepage, picks the pages that matter,
+          and writes a short brochure in real time.
+        </p>
+
+        <form id="form">
+          <label>
+            Company name
+            <input id="company" name="company" type="text" required maxlength="120" placeholder="Hugging Face" value="Hugging Face" />
+          </label>
+          <label>
+            Website
+            <input id="url" name="url" type="url" required placeholder="https://huggingface.co" value="https://huggingface.co" />
+          </label>
+          <fieldset>
+            <legend>Audience</legend>
+            <div class="tones">
+              <label class="tone"><input type="radio" name="tone" value="professional" checked /> Customers</label>
+              <label class="tone"><input type="radio" name="tone" value="investor" /> Investors</label>
+              <label class="tone"><input type="radio" name="tone" value="recruiting" /> Recruits</label>
+              <label class="tone"><input type="radio" name="tone" value="witty" /> Witty</label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" id="generate">Generate brochure</button>
+            <button type="button" id="sample" class="ghost">Load sample</button>
+          </div>
+        </form>
+
+        <ol class="pipeline" id="pipeline" aria-label="Generation stages">
+          <li data-stage="fetch_home">Read homepage</li>
+          <li data-stage="select_links">Select pages</li>
+          <li data-stage="fetch_pages">Read those pages</li>
+          <li data-stage="write">Write brochure</li>
+        </ol>
+
+        <p class="status" id="status">Ready. Uses OpenAI plus a two-step scrape-and-write pipeline.</p>
+        <p class="meta" id="health"></p>
+      </aside>
+
+      <main class="stage">
+        <header class="toolbar">
+          <span id="source">No brochure yet</span>
+          <div class="toolbar-actions">
+            <button type="button" id="copy" disabled>Copy markdown</button>
+            <button type="button" id="download" class="ghost" disabled>Download .md</button>
+            <button type="button" id="print" class="ghost" disabled>Print / PDF</button>
+          </div>
+        </header>
+        <article class="brochure" id="brochure">
+          <p class="placeholder">
+            The live brochure appears here. Try Hugging Face, Stripe, or your own site —
+            or load the sample if you just want to see the layout.
+          </p>
+        </article>
+        <ul class="pages" id="pages" hidden></ul>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
