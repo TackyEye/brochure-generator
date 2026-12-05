@@ -97,10 +97,7 @@ Do **not** put the OpenAI key in the repo, notebooks, or GitHub files. GitHub Ac
 
 1. Push this project to GitHub (public is fine for a portfolio). `.env` is gitignored.
 2. Import the repo at [vercel.com/new](https://vercel.com/new). Vercel detects FastAPI from `app/main.py`.
-3. In the Vercel project: **Settings → Environment Variables**
-   - Name: `OPENAI_API_KEY`
-   - Value: your key
-   - Environments: Production, Preview, and Development
+3. In the Vercel project, open **Settings → Environment Variables** and add `OPENAI_API_KEY` with your key for Production only. Add Preview only if you need it, and use a separate key for previews from branches you do not fully trust. Keep the production key out of preview deployments.
 4. Deploy. Confirm `/api/health` shows `"has_api_key": true`.
 
-Only you (and anyone you add to the Vercel project) can read that value in the dashboard. Visitors never see it; the server uses it to call OpenAI.
+The key is kept on the server and is not sent to visitors' browsers. Anyone whose code is deployed with access to the environment variable could still expose it, so protect the production branch and rotate the key if it is ever exposed.
