@@ -110,7 +110,6 @@ form.addEventListener("submit", async (event) => {
   document.querySelectorAll(".pipeline li").forEach((item) => item.classList.remove("active", "done"));
 
   const payload = {
-    company_name: document.getElementById("company").value.trim(),
     url: document.getElementById("url").value.trim(),
     tone: document.querySelector('input[name="tone"]:checked').value,
   };
@@ -145,7 +144,7 @@ form.addEventListener("submit", async (event) => {
         setMarkdown(assembled);
       } else if (name === "done") {
         finishStages();
-        sourceEl.textContent = `${payload.company_name} · ${data.source}`;
+        sourceEl.textContent = `${data.company} · ${data.source}`;
         statusEl.textContent = "Brochure ready.";
       } else if (name === "error") {
         throw new Error(data.message);

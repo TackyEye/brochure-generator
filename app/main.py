@@ -47,7 +47,6 @@ def create_brochure(payload: BrochureRequest) -> StreamingResponse:
     def event_stream():
         try:
             for item in generate_brochure_events(
-                payload.company_name.strip(),
                 str(payload.url),
                 payload.tone,
             ):

@@ -46,7 +46,7 @@ def assemble_context(home: WebsitePage, extras: list[tuple[LinkItem, WebsitePage
     return "\n\n".join(parts)[: settings.max_prompt_chars]
 
 
-def generate_brochure_events(company_name: str, url: str, tone: Tone) -> Iterator[dict[str, Any]]:
+def generate_brochure_events(url: str, tone: Tone) -> Iterator[dict[str, Any]]:
     yield {"event": "status", "data": {"stage": "fetch_home", "message": "Reading the company homepage"}}
     home = fetch_page(url)
     yield {
@@ -80,8 +80,8 @@ def generate_brochure_events(company_name: str, url: str, tone: Tone) -> Iterato
         "data": {"stage": "write", "message": "Writing the brochure"},
     }
     context = assemble_context(home, extras)
-    user_prompt = brochure_user_prompt(company_name, context)
+    user_prompt = brochure_user_prompt(context)
     for token in stream_markdown(brochure_system_prompt(tone), user_prompt):
         yield {"event": "token", "data": {"text": token}}
 
-    yield {"event": "done", "data": {"company": company_name, "source": home.url}}
+    yield {"event": "done", "data": {"company": home.title, "source": home.url}}

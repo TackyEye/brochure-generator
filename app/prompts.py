@@ -41,10 +41,10 @@ Links (some may be relative):
 """.strip()
 
 
-def brochure_user_prompt(company_name: str, assembled_pages: str) -> str:
+def brochure_user_prompt(assembled_pages: str) -> str:
     return f"""
-You are looking at a company called: {company_name}
-Here are the contents of its landing page and other relevant pages.
+Identify the company from its website content. Use the name shown on the site, and do not invent one if it is unclear.
+Here are the contents of the landing page and other relevant pages.
 Build a short brochure in markdown without code fences.
 
 {assembled_pages}

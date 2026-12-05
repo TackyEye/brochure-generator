@@ -2,7 +2,7 @@
 
 A recruiter-facing demo that turns a company website into a short brochure.
 
-Paste a company name and URL. The app scrapes the homepage, asks an LLM which pages actually belong in a brochure, reads those pages, then streams a markdown brochure you can copy, download, or print to PDF.
+Paste a company website URL. The app scrapes the homepage, asks an LLM which pages actually belong in a brochure, reads those pages, then streams a markdown brochure you can copy, download, or print to PDF.
 
 This is a production-style rewrite of the Week 1 brochure notebook from Ed Donner’s LLM Engineering course: packaged as an API, a live web UI, and a small test suite instead of a notebook.
 
@@ -67,7 +67,6 @@ Dockerfile     Optional container deploy
 
 ```json
 {
-  "company_name": "Hugging Face",
   "url": "https://huggingface.co",
   "tone": "professional"
 }
